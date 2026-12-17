@@ -1,0 +1,47 @@
+% Include with \input{coffee_supplement} in the supplementary document.
+% Requires graphicx. The host document supplies figure numbering (e.g., S1).
+% Generate the PDFs with plot_coffee.py before compiling the final supplement.
+\providecommand{\coffeeTopN}{5}
+\providecommand{\madd}[1]{#1}
+
+\subsection*{\madd{Sensitivity of coffee agroecosystem species rankings to Katz damping}}
+
+\madd{We calculated Katz centrality on each complete network representation and compared ranks among the same 20 fundamental taxa. The directed hypergraph (H) flattens nested interactions into hyperedges, the pangraph (P) admits interactions as endpoints, and the Levi digraph (L) represents each interaction by a vertex. Out-centrality weights walks starting at a taxon; in-centrality weights walks ending there. We used a unit baseline at every vertex of each representation.}
+
+\madd{We varied damping in two ways. First, we used the same numerical $\alpha$ in H, P, and L, from $0.01/\rho_{\max}$ to $0.99/\rho_{\max}$, where $\rho_{\max}$ is the largest of the three adjacency spectral radii. This range was approximately $[0.00118,0.11696]$. Second, we varied $t=\alpha\rho(A)$ from 0.01 to 0.99 and set $\alpha=t/\rho(A)$ separately for each representation. The first comparison holds the factor $\alpha^k$ fixed for walks of length $k$. The second places each representation at the same fraction of its convergence threshold.}
+
+\madd{To compare the leading taxa, we selected the first \coffeeTopN{} positions separately in H and P at $t=0.9$, including all taxa tied at the cutoff. We report the union of those sets, with ranks calculated among all 20 taxa (Fig.~\ref{fig:si-coffee-leading}). We held this list fixed while varying damping to examine how consistently each pair exchanged order (Fig.~\ref{fig:si-coffee-leading-pairs}). This subset describes changes among the benchmark leaders. The all-pairs analysis below includes every taxon regardless of benchmark rank.}
+
+\madd{Among the 190 unordered pairs, a strict reversal occurred when the higher-ranked taxon in one representation was lower-ranked in the other. At a sampled damping value, tied or numerically indistinguishable pairs contributed zero to the reversal count. To assess persistence between samples, we used the monotonicity of each Katz score for a nonnegative adjacency matrix and unit baseline. On an interval $[a,b]$, taxon $i$ outranks taxon $j$ throughout if the lower numerical bound for $i$ at $a$ exceeds the upper bound for $j$ at $b$ by the comparison tolerance. We applied this criterion in both representations and summed the lengths of intervals with established agreement or reversal. An unresolved interval may contain a crossing, a tie, or scores too close for the bounds to separate. Fractions below are relative to the length of the respective sweep.}
+
+\madd{For H versus P, 33--53 pairs reversed their out-centrality ordering on the common-$\alpha$ grid and 33--72 on the common-$t$ grid (Fig.~\ref{fig:si-coffee-out}). At $\alpha=0.1$, 51 pairs reversed and 139 agreed. At $t=0.9$, 68 reversed and 122 agreed. Scale ranked above Berry Borer in H and below it in P over at least 66.7\% of the common-$\alpha$ interval and 87.3\% of the common-$t$ interval. Agreement was established over 27.7\% and 6.7\%, respectively; the remaining 5.7\% and 6.0\% were unresolved. Percentages are rounded independently.}
+
+\madd{For in-centrality, the H--P reversal count ranged from 53 to 70 on the common-$\alpha$ grid and from 53 to 86 on the common-$t$ grid (Fig.~\ref{fig:si-coffee-in}). Scale ranked above Berry Borer in H and below it in P throughout both tested intervals. Thus, for these two taxa, the reversal persisted across the full damping range for incoming walks, whereas outgoing walks exhibited intervals of both agreement and reversal.}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.90\linewidth]{fig/coffee_top_\coffeeTopN.pdf}
+\caption{\madd{Leading taxa by Katz out-centrality in the directed hypergraph and pangraph. Each row represents a taxon occupying one of the first \coffeeTopN{} positions in H or P at $\alpha\rho(A)=0.9$. An open circle marks its H rank and a filled diamond its P rank. Rank 1 is highest; tied taxa receive the mean of their occupied positions. The connecting line shows the change in rank on the common 20-taxon scale.}}
+\label{fig:si-coffee-leading}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig/coffee_top_\coffeeTopN_pairs.pdf}
+\caption{\madd{Persistence and direction of out-centrality reversals among the benchmark leaders. Each cell gives the percentage of the tested interval over which the row taxon ranked higher in H and the column taxon ranked higher in P. Panel A uses common $\alpha$; panel B uses common $\alpha\rho(A)$. Reading the transposed cell gives the percentage for the opposite reversal. Their sum is the confirmed reversal fraction for the unordered pair, expressed as a percentage. A zero indicates that no interval of positive length was confirmed in that direction at the displayed precision.}}
+\label{fig:si-coffee-leading-pairs}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig/coffee_disagreement_out.pdf}
+\caption{\madd{Representation-dependent disagreement in Katz out-centrality. Panels A and B show the number of strictly reversed pairs among all 190 pairs of taxa for H--P, H--L, and P--L. Lines join sampled values. Dots mark $\alpha=0.1$ in A and $\alpha\rho(A)=0.9$ in B. Panel C gives the share of each sweep over which the bounds establish reversal or agreement for Scale versus Berry Borer in H and P, together with the unresolved share. Segment widths give total lengths; their positions do not locate the damping values where reversals occur.}}
+\label{fig:si-coffee-out}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig/coffee_disagreement_in.pdf}
+\caption{\madd{Representation-dependent disagreement in Katz in-centrality. Panels A and B give strict reversal counts for the same 190 pairs and damping grids as Fig.~\ref{fig:si-coffee-out}. The benchmarks yield 67 H--P reversals at $\alpha=0.1$ and 86 at $\alpha\rho(A)=0.9$. Panel C shows the persistent H--P reversal for Scale and Berry Borer over the full length of both sweeps.}}
+\label{fig:si-coffee-in}
+\end{figure}

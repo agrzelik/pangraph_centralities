@@ -1,6 +1,6 @@
 import numpy as np
 import pandas as pd
-from scipy.linalg import eig, inv
+from scipy.linalg import inv
 
 
 def preprocess_df(df):
@@ -13,19 +13,22 @@ def preprocess_df(df):
 def katz_centrality(obj, b):
     #katz centrality formula 
     A = np.array(obj, dtype=float) 
-    eigenvalues, _ = eig(A)
-    leadingeigenvalue = np.max(eigenvalues.real) 
+    eigenvalues = np.linalg.eigvals(A)
+    spectral_radius = float(np.max(np.abs(eigenvalues)))
     
     n = A.shape[0]
 
-    if np.isclose(leadingeigenvalue, 0):
-        a = 1.0
+    if spectral_radius == 0:
+        alpha = 1.0
     else:
-        a = 0.9 / leadingeigenvalue
+        alpha = 0.9 / spectral_radius
     
-    s = inv(np.eye(n) - (a * A)) @ (b * np.ones((n, 1)))
+    print(f"Damping parameter alpha: {alpha}")
+    print(f"Spectral radius: {spectral_radius}")
+
+    s = inv(np.eye(n) - (alpha * A)) @ (b * np.ones((n, 1)))
     
-    return s, leadingeigenvalue
+    return s, spectral_radius
 
 def test_centralities(df):
     #acceptance test of the centrality values for test case
@@ -63,9 +66,10 @@ for test_run_on in [True, False]:
     centrality_df = None
     # calculations
     for i, df in enumerate([HAM0, PAM0, PGAM0]):
-
+        print(f"Calculating Katz centrality for {df.name}...")
         rep, reversed_rep = preprocess_df(df)
         katz_rep, _ = katz_centrality(rep, 1)
+        print(f"Katz centrality for {df.name} reversed.")
         katz_reversed_rep, _ = katz_centrality(reversed_rep, 1)
         # create a temporary df for each representation
         temp_df = pd.DataFrame({

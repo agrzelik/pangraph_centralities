@@ -3,3 +3,6 @@ files/files_arch/
 output_files/output_files_arch/
 
 test_output_files/test_output_files_arch/
+
+__pycache__/
+*.py[cod]
